@@ -2,7 +2,7 @@
   "name": "Come Alfajor - Guaymallén Clicker",
   "short_name": "Guaymallén",
   "description": "¡Hacé click en el alfajor Guaymallén! Idle clicker adictivo 100% argentino.",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#1a0a00",
   "theme_color": "#8B4513",
