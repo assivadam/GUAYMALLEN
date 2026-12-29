@@ -49,8 +49,8 @@ const ALFAJORES_DATA = {
 };
 
 const EDIFICIOS_DATA = {
-  kiosquero:  { id: 'kiosquero',  nombre: 'Cafetería',            desc: 'Un alfajor y un café, la mejor merienda/desayuno', precioBase: 15,     aps: 0.1,   emoji: '🏪' },
-  panaderia:  { id: 'panaderia',  nombre: 'Panaderia',           desc: 'Pan y alfajores, combo ideal',                     precioBase: 100,    aps: 0.5,   emoji: '🥖' },
+  kiosquero:  { id: 'kiosquero',  nombre: 'Kiosquero',           desc: 'El pibe de la esquina vende tus alfajores',        precioBase: 15,     aps: 0.1,   emoji: '🏪' },
+  panaderia:  { id: 'panaderia',  nombre: 'Cafetería',           desc: 'Un alfajor y un café, la mejor merienda/desayuno', precioBase: 100,    aps: 0.5,   emoji: '☕' },
   maquina:    { id: 'maquina',    nombre: 'Maquina DDL',         desc: '¡Dulce de leche sin parar!',                       precioBase: 500,    aps: 2.0,   emoji: 'O' },
   linea:      { id: 'linea',      nombre: 'Linea de chocolate',  desc: 'El bañado perfecto',                               precioBase: 2000,   aps: 8.0,   emoji: '🍫' },
   camion:     { id: 'camion',     nombre: 'Camioncito',          desc: 'Reparte por todo el pais',                  precioBase: 8000,   aps: 25.0,  emoji: '🚚' },
