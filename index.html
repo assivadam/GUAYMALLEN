@@ -34,14 +34,13 @@
                     <span class="stat-label">por segundo</span>
                 </div>
             </div>
-            <button id="muteBtn" class="mute-btn" onclick="toggleMute()">🔊</button>
+            <button id="muteBtn" class="mute-btn" aria-label="Silenciar sonido" onclick="toggleMute()">🔊</button>
         </header>
         <main class="main-area">
             <div class="alfajor-container">
                 <div id="alfajorClick" class="alfajor-click">
                     <img id="alfajorImg" src="images/negro/A_negro_envuelto1.png" alt="Alfajor Guaymallen" class="alfajor-img">
                 </div>
-                <div id="clickEffect" class="click-effect">+1</div>
             </div>
         </main>
         <aside class="shop">
@@ -58,6 +57,7 @@
                 <button class="buy-amount-btn active" data-amount="1">x1</button>
                 <button class="buy-amount-btn" data-amount="10">x10</button>
                 <button class="buy-amount-btn" data-amount="100">x100</button>
+                <button class="buy-amount-btn" data-amount="max">MAX</button>
             </div>
             <div class="shop-content" id="tab-alfajores">
                 <div class="shop-items" id="alfajoresShop"></div>

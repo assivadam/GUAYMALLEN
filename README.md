@@ -13,6 +13,7 @@ Juego idle clicker de alfajores Guaymallén 100% argentino.
 - ✅ Migajas animadas al comer
 - ✅ 3 alfajores desbloqueables: Negro, Blanco, Fruta (CAVIAAAAAR)
 - ✅ 6 edificios productores automáticos
+- ✅ Progresión infinita: mejoras sin nivel máximo
 - ✅ Sistema de guardado automático (LocalStorage)
 - ✅ Responsive - funciona en PC y celular
 - ✅ Instalable como PWA (Progressive Web App)
