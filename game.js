@@ -118,6 +118,13 @@ let caviarClickCount = 0;
 const CAVIAR_CLICK_INTERVAL = 30;
 let caviarIsPlaying = false;
 
+// Crunch al clickear. Para activarlo: poner el archivo en la raíz, escribir acá su nombre
+// (ej. 'crunch.mp3') y sumarlo a urlsToCache en sw.js. Con null no suena nada.
+const CRUNCH_SRC = null;
+const CRUNCH_POOL_SIZE = 6;
+const CRUNCH_VOLUME = 0.6;
+let crunchPool = [];
+
 function initAudio() {
   bgMusic = new Audio('Inklock Tango.mp3');
   bgMusic.loop = true;
@@ -129,10 +136,30 @@ function initAudio() {
   // Cuando termina el caviar, restauramos el volumen de la música
   caviarSound.addEventListener('ended', () => {
     caviarIsPlaying = false;
-    if (bgMusic && !isMuted) {
-      fadeMusicVolume(bgMusic, 0.15, 0.5, 800);
-    }
+    // También con mute activo: si no, al volver el sonido la música queda bajita
+    if (bgMusic) fadeMusicVolume(bgMusic, bgMusic.volume, 0.5, 800);
   });
+
+  if (CRUNCH_SRC) {
+    crunchPool = Array.from({ length: CRUNCH_POOL_SIZE }, () => {
+      const audio = new Audio(CRUNCH_SRC);
+      audio.preload = 'auto';
+      audio.volume = CRUNCH_VOLUME;
+      audio.muted = isMuted;
+      audio.preservesPitch = false; // así playbackRate también cambia el tono
+      return audio;
+    });
+  }
+}
+
+// Usa un Audio libre del pool. Si están todos sonando se saltea: no corta ni acumula.
+function playCrunchSound() {
+  if (isMuted) return;
+  const audio = crunchPool.find(a => a.paused || a.ended);
+  if (!audio) return;
+  audio.currentTime = 0;
+  audio.playbackRate = 0.9 + Math.random() * 0.25;
+  audio.play().catch(() => {});
 }
 
 function fadeMusicVolume(audio, from, to, duration) {
@@ -179,6 +206,7 @@ function toggleMute() {
   isMuted = !isMuted;
   if (bgMusic) bgMusic.muted = isMuted;
   if (caviarSound) caviarSound.muted = isMuted;
+  crunchPool.forEach(audio => { audio.muted = isMuted; });
   const btn = document.getElementById('muteBtn');
   if (btn) btn.textContent = isMuted ? '🔇' : '🔊';
 }
@@ -250,6 +278,8 @@ function handleAlfajorClick(e) {
   const maxMordiscos = currentAlf.mordiscos || 5;
   const clickX = e.clientX;
   const clickY = e.clientY;
+
+  playCrunchSound();
 
   // Sonido caviar al cliquear el alfajor de fruta
   if (gameState.currentAlfajor === 'caviar') {
