@@ -234,6 +234,7 @@ function preloadImages() {
   Object.values(ALFAJORES_DATA).forEach(alf => {
     Object.values(alf.images).forEach(src => allImages.push(src));
   });
+  allImages.push('images/dulce-de-leche.svg');
   allImages.forEach(src => {
     const img = new Image();
     img.src = src;
@@ -409,11 +410,11 @@ function showGoldenAlfajor() {
   const golden = document.createElement('div');
   golden.id = 'goldenAlfajor';
   golden.className = 'golden-alfajor';
-  golden.innerHTML = 'DDL<br><span>ALFAJOR DORADO</span>';
+  golden.innerHTML = '<img src="images/dulce-de-leche.svg" alt="Dulce de leche" draggable="false">';
 
   // Posicion aleatoria dentro del area de click
-  const offsetX = Math.random() * (rect.width - 80);
-  const offsetY = Math.random() * (rect.height - 80);
+  const offsetX = Math.random() * (rect.width - 96);
+  const offsetY = Math.random() * (rect.height - 112);
   golden.style.left = (rect.left + offsetX + window.scrollX) + 'px';
   golden.style.top  = (rect.top  + offsetY + window.scrollY) + 'px';
   golden.style.position = 'fixed';
@@ -440,7 +441,7 @@ function claimGoldenAlfajor() {
   gameState.goldenCount = (gameState.goldenCount || 0) + 1;
   updateUI();
   saveGame();
-  showNotificacion('¡Alfajor Dorado!', '+' + formatNumber(bonus) + ' alfajores de DDL');
+  showNotificacion('¡Dulce de leche!', '+' + formatNumber(bonus) + ' alfajores');
   scheduleGoldenAlfajor();
 }
 

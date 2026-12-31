@@ -13,6 +13,7 @@ const urlsToCache = [
   'Inklock Tango.mp3',
   'CAVIAR_CAVIARPREMIUM.m4a',
   'images/migaja_chica.png',
+  'images/dulce-de-leche.svg',
   'images/negro/A_negro_envuelto1.png',
   'images/negro/A_negro_envuelto2.png',
   'images/negro/A_negro_completo.png',
