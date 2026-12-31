@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" width="240" height="280">
+  <defs>
+    <linearGradient id="dulce" x1="0" x2="1"><stop offset="0" stop-color="#7a3a10"/><stop offset=".25" stop-color="#b8651f"/><stop offset=".55" stop-color="#c97a2c"/><stop offset="1" stop-color="#6b300c"/></linearGradient>
+    <linearGradient id="arriba" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eba956"/><stop offset="1" stop-color="#b9661f"/></linearGradient>
+    <linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#8d939b"/><stop offset=".5" stop-color="#f7f9fb"/><stop offset="1" stop-color="#9aa0a8"/></linearGradient>
+    <linearGradient id="papel" x1="0" x2="1"><stop offset="0" stop-color="#e3d2ab"/><stop offset=".45" stop-color="#fff8e6"/><stop offset="1" stop-color="#d9c596"/></linearGradient>
+  </defs>
+  <!-- cuchara -->
+  <g transform="rotate(24 78 40)"><rect x="74.500" y="-2" width="7" height="50" rx="3.500" fill="url(#metal)" stroke="#6f757c" stroke-width=".8"/></g>
+  <!-- frasco -->
+  <path d="M22 42 Q12 48 12 62 V118 Q12 134 28 134 H92 Q108 134 108 118 V62 Q108 48 98 42 Z" fill="url(#dulce)" stroke="#f3dfc0" stroke-opacity=".75" stroke-width="2.500"/>
+  <!-- boca de vidrio -->
+  <path d="M20 32 V42 Q60 56 100 42 V32 Z" fill="#a85a1c" stroke="#f3dfc0" stroke-opacity=".6" stroke-width="1.500"/>
+  <ellipse cx="60" cy="32" rx="41" ry="12" fill="#8a4513" stroke="#fbeedb" stroke-width="3"/>
+  <!-- dulce con copete -->
+  <path d="M23 32 Q26 23 38 24 Q42 13 56 15 Q64 5 70 13 Q75 20 84 22 Q97 24 97 32 Q88 42 60 42 Q32 42 23 32 Z" fill="url(#arriba)"/>
+  <path d="M35 32 Q48 23 62 28 Q76 33 86 28" fill="none" stroke="#8c4714" stroke-width="2.500" stroke-linecap="round" opacity=".6"/>
+  <path d="M47 23 Q55 17 64 20" fill="none" stroke="#ffe0a8" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+  <!-- chorreadura -->
+  <path d="M24 37 Q23 52 28 60 Q32 66 36 59 Q39 51 38 41 Q30 40 24 37 Z" fill="#d08a3c"/>
+  <path d="M29 45 Q28 53 31 58" fill="none" stroke="#ffe0a8" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+  <!-- etiqueta -->
+  <path d="M13 72 Q60 81 107 72 V114 Q60 123 13 114 Z" fill="url(#papel)"/>
+  <path d="M13 76 Q60 85 107 76 M13 110 Q60 119 107 110" fill="none" stroke="#a3521a" stroke-width="1.800"/>
+  <g font-family="Georgia, 'Times New Roman', serif" font-weight="bold" text-anchor="middle" fill="#6b2f0c">
+    <text x="60" y="95" font-size="16" textLength="66">DULCE</text>
+    <text x="60" y="109" font-size="12.500" textLength="66">DE LECHE</text>
+  </g>
+  <!-- brillo del vidrio -->
+  <path d="M97 52 Q102 58 102 68 V112" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".35"/>
+</svg>

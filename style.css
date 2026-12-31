@@ -27,8 +27,8 @@
 .splash-btn:active { transform: scale(0.97); }
 @keyframes splashPulse { 0%,100% { text-shadow: 0 0 30px rgba(255,215,0,0.8), 3px 3px 6px rgba(0,0,0,0.8); } 50% { text-shadow: 0 0 60px rgba(255,215,0,1), 3px 3px 6px rgba(0,0,0,0.8), 0 0 100px rgba(255,140,0,0.5); } }
 body { font-family: 'Arial', sans-serif; background: linear-gradient(135deg, #1a0a00 0%, #3d1f0f 50%, #1a0a00 100%); color: #fff; overflow-x: hidden; min-height: 100vh; -webkit-tap-highlight-color: transparent; user-select: none; }
-.container { display: flex; flex-direction: column; height: 100vh; max-width: 100%; }
-.header { background: rgba(0,0,0,0.4); padding: 15px 20px; backdrop-filter: blur(10px); border-bottom: 2px solid #d4af37; position: relative; }
+.container { display: flex; flex-direction: column; height: 100vh; height: 100dvh; max-width: 100%; }
+.header { background: rgba(0,0,0,0.4); padding: 15px 20px; border-bottom: 2px solid #d4af37; position: relative; }
 .stats { display: flex; justify-content: space-around; align-items: center; max-width: 600px; margin: 0 auto; }
 .mute-btn { position: absolute; top: 50%; right: 16px; transform: translateY(-50%); background: rgba(212,175,55,0.15); border: 1px solid rgba(212,175,55,0.4); border-radius: 50%; width: 40px; height: 40px; font-size: 1.2rem; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; }
 .mute-btn:hover { background: rgba(212,175,55,0.3); border-color: #d4af37; transform: translateY(-50%) scale(1.1); }
@@ -36,22 +36,20 @@ body { font-family: 'Arial', sans-serif; background: linear-gradient(135deg, #1a
 .stat-value { font-size: 2rem; font-weight: bold; color: #ffd700; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
 .stat-label { font-size: 0.9rem; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 1px; }
 .main-area { flex: 1; display: flex; justify-content: center; align-items: center; padding: 20px; position: relative; overflow: hidden; }
-.alfajor-container { position: relative; display: flex; justify-content: center; align-items: center; }
+/* La flotación va en el contenedor: así la sombra de la imagen se dibuja una vez y no en cada cuadro */
+.alfajor-container { position: relative; display: flex; justify-content: center; align-items: center; animation: float 3s ease-in-out infinite; will-change: transform; }
 .alfajor-click { cursor: pointer; transition: transform 0.1s; position: relative; touch-action: none; }
 .alfajor-click:hover { transform: scale(1.05); }
 .alfajor-click:active { transform: scale(0.95); }
 .alfajor-img {
     width: 380px; height: 380px; object-fit: contain;
     filter: brightness(1.1) saturate(1.1) drop-shadow(0 8px 25px rgba(212,175,55,0.5));
-    animation: float 3s ease-in-out infinite;
 }
 @keyframes float { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-15px); } }
-.click-effect { position: absolute; font-size: 1.5rem; font-weight: bold; color: #ffd700; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); pointer-events: none; opacity: 0; z-index: 100; }
-.click-effect.active { animation: floatUp 0.8s ease-out forwards; }
-@keyframes floatUp { 0% { opacity: 1; transform: translate(-50%,0) scale(1); } 100% { opacity: 0; transform: translate(-50%,-80px) scale(1.3); } }
-.migaja { position: fixed; width: 28px; height: 28px; pointer-events: none; z-index: 1000; opacity: 1; animation: fall 1.2s ease-in forwards; transform-origin: center; }
-@keyframes fall { 0% { opacity:1; transform:translate(0,0) rotate(0deg) scale(1); } 30% { opacity:1; } 100% { opacity:0; transform:translate(var(--velX,0px),260px) rotate(540deg) scale(0.3); } }
-.shop { background: rgba(0,0,0,0.6); backdrop-filter: blur(10px); border-top: 2px solid #d4af37; max-height: 45vh; overflow: hidden; display: flex; flex-direction: column; }
+.click-effect, .migaja { position: absolute; top: 0; left: 0; pointer-events: none; opacity: 0; }
+.click-effect { font-size: 1.5rem; font-weight: bold; color: #ffd700; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); white-space: nowrap; }
+.migaja { width: 28px; height: 28px; object-fit: contain; }
+.shop { background: rgba(0,0,0,0.6); border-top: 2px solid #d4af37; max-height: 45vh; overflow: hidden; display: flex; flex-direction: column; }
 .shop-tabs { display: flex; background: rgba(0,0,0,0.3); flex-shrink: 0; }
 .tab-btn { flex: 1; padding: 12px 8px; background: transparent; border: none; color: #d4af37; font-size: 0.9rem; cursor: pointer; transition: all 0.3s; border-bottom: 3px solid transparent; position: relative; }
 .tab-btn:hover { background: rgba(212,175,55,0.1); }
@@ -64,11 +62,12 @@ body { font-family: 'Arial', sans-serif; background: linear-gradient(135deg, #1a
 .buy-amount-btn.active { background: rgba(212,175,55,0.4); border-color: #d4af37; font-weight: bold; color: #fff; }
 .shop-content { overflow-y: auto; flex: 1; padding: 8px; }
 .hidden { display: none !important; }
-.shop-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin-bottom: 6px; background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.2); border-radius: 10px; cursor: pointer; transition: all 0.2s; }
+.shop-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin-bottom: 6px; background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.2); border-radius: 10px; cursor: pointer; transition: transform 0.2s, background-color 0.2s, border-color 0.2s; }
 .shop-item:hover:not(.locked) { background: rgba(212,175,55,0.12); border-color: rgba(212,175,55,0.5); transform: translateX(4px); }
 .shop-item.locked { opacity: 0.45; cursor: not-allowed; filter: grayscale(0.5); }
 .shop-item.equipped { border-color: #ffd700; background: rgba(212,175,55,0.1); box-shadow: 0 0 8px rgba(212,175,55,0.3); }
 .item-icon { font-size: 2.5rem; min-width: 50px; text-align: center; }
+.item-icon img { width: 50px; height: 50px; object-fit: contain; display: block; margin: 0 auto; transform: scale(1.7); /* los sprites tienen mucho margen transparente */ }
 .item-info { flex: 1; min-width: 0; }
 .item-name { font-size: 1rem; font-weight: bold; color: #ffd700; margin-bottom: 2px; display: flex; align-items: center; gap: 6px; }
 .owned-badge { background: rgba(212,175,55,0.3); border: 1px solid #d4af37; border-radius: 8px; padding: 1px 7px; font-size: 0.8rem; color: #ffd700; }
@@ -78,9 +77,12 @@ body { font-family: 'Arial', sans-serif; background: linear-gradient(135deg, #1a
 .item-price { font-size: 1rem; font-weight: bold; color: #ffd700; }
 .price-locked { color: rgba(255,255,255,0.4); }
 .buy-label { font-size: 0.72rem; color: rgba(255,255,255,0.5); margin-top: 2px; }
-.mejora-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; margin-bottom: 5px; background: rgba(255,255,255,0.04); border: 1px solid rgba(100,200,100,0.2); border-radius: 8px; cursor: default; transition: all 0.2s; }
+.mejora-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; margin-bottom: 5px; background: rgba(255,255,255,0.04); border: 1px solid rgba(100,200,100,0.2); border-radius: 8px; cursor: default; transition: transform 0.2s, background-color 0.2s, border-color 0.2s; }
 .mejora-item.can-buy { border-color: rgba(100,220,100,0.5); background: rgba(100,200,100,0.08); cursor: pointer; }
 .mejora-item.can-buy:hover { background: rgba(100,220,100,0.15); transform: translateX(4px); }
+.mejora-item.infinita { border-color: rgba(255,215,0,0.45); background: rgba(212,175,55,0.1); }
+.mejora-item.infinita .mejora-name { color: #ffd700; }
+.mejora-item.infinita:not(.can-buy) { opacity: 0.7; }
 .mejora-item.comprada { opacity: 0.5; filter: grayscale(0.4); }
 .mejora-icon { font-size: 1.6rem; min-width: 36px; text-align: center; }
 .mejora-info { flex: 1; }
@@ -102,8 +104,8 @@ body { font-family: 'Arial', sans-serif; background: linear-gradient(135deg, #1a
 @media (max-width: 768px) { .stat-value { font-size: 1.5rem; } .alfajor-img { width: 300px; height: 300px; } .shop { max-height: 48vh; } .tab-btn { font-size: 0.82rem; padding: 10px 6px; } .item-icon { font-size: 2rem; min-width: 42px; } .item-name { font-size: 0.92rem; } .item-description, .item-stats { font-size: 0.75rem; } .item-price { font-size: 0.9rem; } }
 @media (max-width: 480px) { .header { padding: 10px 15px; } .stat-value { font-size: 1.2rem; } .stat-label { font-size: 0.72rem; } .alfajor-img { width: 240px; height: 240px; } .item-icon { font-size: 1.8rem; min-width: 36px; } .item-stats { flex-direction: column; gap: 2px; } .buy-bar { padding: 5px 8px; } }
 #goldenContainer { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9000; }
-.golden-alfajor { position: fixed; pointer-events: all; cursor: pointer; background: radial-gradient(circle, #fff8a0 0%, #ffd700 50%, #ff8c00 100%); border: 3px solid #ffd700; border-radius: 50%; width: 90px; height: 90px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; font-size: 1.6rem; color: #7b3f00; font-weight: bold; box-shadow: 0 0 20px rgba(255,215,0,0.9), 0 0 40px rgba(255,140,0,0.6); animation: goldenPulse 0.8s ease-in-out infinite, goldenAppear 0.4s ease-out; z-index: 9001; user-select: none; -webkit-tap-highlight-color: transparent; }
-.golden-alfajor span { font-size: 0.5rem; font-weight: bold; color: #3d1f00; line-height: 1.1; display: block; margin-top: 2px; }
-.golden-alfajor small { font-size: 0.4rem; color: #5a2d00; display: block; }
-@keyframes goldenPulse { 0%,100% { transform: scale(1) rotate(-3deg); box-shadow: 0 0 20px rgba(255,215,0,0.9), 0 0 40px rgba(255,140,0,0.6); } 50% { transform: scale(1.12) rotate(3deg); box-shadow: 0 0 35px rgba(255,215,0,1), 0 0 60px rgba(255,140,0,0.8); } }
+.golden-alfajor { position: fixed; width: 96px; height: 112px; pointer-events: all; cursor: pointer; touch-action: none; animation: goldenPulse 0.8s ease-in-out infinite, goldenAppear 0.4s ease-out; z-index: 9001; user-select: none; -webkit-tap-highlight-color: transparent; }
+.golden-alfajor::before { content: ''; position: absolute; inset: -28px; background: radial-gradient(closest-side, rgba(255,215,0,0.65), rgba(255,140,0,0.25) 60%, transparent); pointer-events: none; }
+.golden-alfajor img { position: relative; display: block; width: 100%; height: 100%; }
+@keyframes goldenPulse { 0%,100% { transform: scale(1) rotate(-3deg); } 50% { transform: scale(1.12) rotate(3deg); } }
 @keyframes goldenAppear { 0% { transform: scale(0) rotate(-20deg); opacity: 0; } 100% { transform: scale(1) rotate(-3deg); opacity: 1; } }

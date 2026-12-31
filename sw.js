@@ -1,6 +1,6 @@
 // Subir la versión en cada publicación: si no cambia, los usuarios siguen viendo lo viejo.
 const CACHE_PREFIX = 'guaymallen-';
-const CACHE_NAME = CACHE_PREFIX + 'v3';
+const CACHE_NAME = CACHE_PREFIX + 'v4';
 
 // Rutas relativas a sw.js: funcionan igual en GitHub Pages (/GUAYMALLEN/) y en local.
 // Si un archivo de esta lista no existe, falla la instalación completa del service worker.
@@ -12,7 +12,8 @@ const urlsToCache = [
   'manifest.json',
   'Inklock Tango.mp3',
   'CAVIAR_CAVIARPREMIUM.m4a',
-  'images/a_negro_migajas.png',
+  'images/migaja_chica.png',
+  'images/dulce-de-leche.svg',
   'images/negro/A_negro_envuelto1.png',
   'images/negro/A_negro_envuelto2.png',
   'images/negro/A_negro_completo.png',
