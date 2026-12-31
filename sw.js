@@ -1,6 +1,6 @@
 // Subir la versión en cada publicación: si no cambia, los usuarios siguen viendo lo viejo.
 const CACHE_PREFIX = 'guaymallen-';
-const CACHE_NAME = CACHE_PREFIX + 'v4';
+const CACHE_NAME = CACHE_PREFIX + 'v5';
 
 // Rutas relativas a sw.js: funcionan igual en GitHub Pages (/GUAYMALLEN/) y en local.
 // Si un archivo de esta lista no existe, falla la instalación completa del service worker.
@@ -89,7 +89,9 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   event.respondWith(
     caches.open(CACHE_NAME)
-      .then(cache => cache.match(event.request))
+      // ignoreVary: GitHub Pages manda Vary: Accept-Encoding y el audio se pide con otro valor;
+      // sin esto no aparece en el caché y no suena sin conexión.
+      .then(cache => cache.match(event.request, { ignoreVary: true }))
       .then(response => {
         if (!response) return fetch(event.request);
         const range = event.request.headers.get('Range');
